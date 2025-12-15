@@ -1,0 +1,69 @@
+﻿@page
+@model BelanjaYuk.WebClient.Pages.IndexModel
+@{
+    ViewData["Title"] = "BelanjaYuk - Beranda";
+}
+<link rel="stylesheet" href="~/css/belanjayuk-theme.css" />
+<link rel="stylesheet" href="~/css/home.css" />
+
+<div class="header">
+    <div class="header-container">
+        <a href="/" class="logo">🛒 BelanjaYuk</a>
+        <ul class="nav-menu">
+            <li><a href="/">Beranda</a></li>
+            <li><a href="/Cart">Keranjang</a></li>
+            <li><a href="/Orders">Pesanan Saya</a></li>
+            <li id="shopLinkContainer" style="display: none;">
+                <a href="/Seller/Dashboard" class="shop-link" id="shopLink"></a>
+            </li>
+            <li id="registerSellerLinkContainer" style="display: none;">
+                <a href="/Seller/Register" class="btn btn-primary" style="padding: 8px 16px; text-decoration: none;">Daftar Sebagai Seller</a>
+            </li>
+            <li><a href="/Account/Login" id="loginLink">Masuk</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Beranda</h1>
+    
+    <!-- Search and Category Filter -->
+    <div class="search-container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Cari produk..." />
+            <button class="btn btn-primary" id="searchBtn">Cari</button>
+        </div>
+        
+        <div class="category-filter" id="categoryFilter">
+            <div class="category-chip active" data-category-id="">Semua</div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productsContainer">
+        <div class="loading-spinner" id="loadingSpinner"></div>
+        <div id="productsGrid" class="products-grid" style="display: none;">
+        </div>
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">🔍</div>
+            <div class="empty-state-message">Tidak ada produk ditemukan.</div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="pagination" style="display: none;">
+        <button class="btn btn-secondary" id="prevPage" disabled>Sebelumnya</button>
+        <span id="pageInfo" class="page-info"></span>
+        <button class="btn btn-secondary" id="nextPage">Selanjutnya</button>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script>
+        window.API_BASE_URL = '@ViewData["ApiBaseUrl"]' || 'http://localhost:5244/api/v1';
+    </script>
+    <script src="~/js/home.js"></script>
+}

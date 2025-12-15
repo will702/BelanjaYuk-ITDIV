@@ -1,0 +1,57 @@
+@page
+@model BelanjaYuk.WebClient.Pages.OrdersModel
+@{
+    ViewData["Title"] = "Pesanan Saya";
+}
+<link rel="stylesheet" href="~/css/belanjayuk-theme.css" />
+<link rel="stylesheet" href="~/css/orders.css" />
+
+<div class="container">
+    <a href="/" class="btn-back">← Kembali ke Beranda</a>
+    <h1>Pesanan Saya</h1>
+    
+    <!-- Date Range Filter -->
+    <div class="filter-section">
+        <div class="date-filters">
+            <div class="form-group">
+                <label for="dateFrom">Tanggal Dari:</label>
+                <input type="date" id="dateFrom" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="dateTo">Tanggal Sampai:</label>
+                <input type="date" id="dateTo" class="form-control" />
+            </div>
+            <button id="filterBtn" class="btn btn-primary">Filter</button>
+            <button id="clearBtn" class="btn btn-secondary">Bersihkan</button>
+        </div>
+    </div>
+
+    <!-- Orders List -->
+    <div id="ordersContent">
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state">
+            <p>Memuat pesanan...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <p>Belum ada pesanan.</p>
+        </div>
+
+        <!-- Orders -->
+        <div id="ordersList" style="display: none;">
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="successMessage" class="alert alert-success" style="display: none;"></div>
+    <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+</div>
+
+@section Scripts {
+    <script>
+        window.API_BASE_URL = '@ViewData["ApiBaseUrl"]' || 'http://localhost:5244/api/v1';
+    </script>
+    <script src="~/js/orders.js"></script>
+}
+

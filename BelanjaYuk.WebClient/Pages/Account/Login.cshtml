@@ -1,0 +1,57 @@
+@page
+@model BelanjaYuk.WebClient.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+<link rel="stylesheet" href="~/css/belanjayuk-theme.css" />
+<link rel="stylesheet" href="~/css/auth.css" />
+
+<div class="auth-container">
+    <a href="/" class="btn-back">← Kembali</a>
+    <div class="auth-card">
+        <h1>Login</h1>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="emailOrPhone">Email atau Nomor HP *</label>
+                <input type="text" id="emailOrPhone" name="emailOrPhone" class="form-control" required />
+                <span class="error-message" id="emailOrPhoneError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <div class="password-input-wrapper">
+                    <input type="password" id="password" name="password" class="form-control" required />
+                    <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                        👁️
+                    </button>
+                </div>
+                <span class="error-message" id="passwordError"></span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="rememberMe" name="rememberMe" />
+                    Ingat Saya
+                </label>
+            </div>
+
+            <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="auth-links">
+            <p>Belum punya akun? <a href="/Account/Register">Daftar di sini</a></p>
+        </div>
+
+        <div id="successMessage" class="alert alert-success" style="display: none;"></div>
+        <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.API_BASE_URL = '@ViewData["ApiBaseUrl"]' || 'http://localhost:5244/api/v1';
+    </script>
+    <script src="~/js/auth-login.js"></script>
+}
+

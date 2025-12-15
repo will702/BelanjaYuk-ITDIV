@@ -1,0 +1,408 @@
+/* Orders Page Styles */
+
+h1 {
+    margin-bottom: 30px;
+    color: var(--primary-blue);
+}
+
+/* Rating Modal Styles */
+.rating-stars-modal {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    direction: rtl;
+}
+
+.rating-star-modal {
+    font-size: 40px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.rating-star-modal:hover,
+.rating-star-modal:hover ~ .rating-star-modal {
+    color: var(--warning-color);
+}
+
+.rating-star-modal.active {
+    color: var(--warning-color);
+}
+
+.rating-star-modal.active ~ .rating-star-modal {
+    color: var(--warning-color);
+}
+
+/* Filter Section */
+.filter-section {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.date-filters {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.date-filters .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.date-filters label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Orders List */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 20px;
+}
+
+.order-info {
+    flex: 1;
+}
+
+.order-number {
+    font-weight: bold;
+    font-size: 18px;
+    color: #0066cc;
+    margin-bottom: 5px;
+}
+
+.order-date {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.order-total {
+    text-align: right;
+}
+
+.order-total-label {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.order-total-amount {
+    font-size: 20px;
+    font-weight: bold;
+    color: #dc3545;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.order-status.completed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.order-status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Order Items */
+.order-items {
+    margin-top: 15px;
+}
+
+.order-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #f8f9fa;
+}
+
+.order-item-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.order-item-details {
+    flex: 1;
+}
+
+.order-item-name {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.order-item-price {
+    margin-bottom: 5px;
+}
+
+.original-price {
+    color: #6c757d;
+    text-decoration: line-through;
+    font-size: 14px;
+    display: block;
+}
+
+.final-price {
+    color: #dc3545;
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+}
+
+.order-item-qty {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.order-item-subtotal {
+    font-weight: bold;
+    color: #0066cc;
+    margin-bottom: 10px;
+}
+
+.order-item-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-buy-again {
+    background-color: #0066cc;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-buy-again:hover {
+    background-color: #0052a3;
+}
+
+/* Review Section */
+.review-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.review-form {
+    display: none;
+    margin-top: 15px;
+}
+
+.review-form.active {
+    display: block;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    direction: rtl; /* Right to left for better UX */
+}
+
+.rating-star {
+    font-size: 30px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.rating-star:hover,
+.rating-star:hover ~ .rating-star {
+    color: #ffc107;
+}
+
+.rating-star.active {
+    color: #ffc107;
+}
+
+.rating-star.active ~ .rating-star {
+    color: #ffc107;
+}
+
+.review-comment {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 10px;
+}
+
+.review-comment:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+.review-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-review {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-submit-review {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-submit-review:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+.btn-cancel-review {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-cancel-review:hover {
+    background-color: #5a6268;
+}
+
+.btn-edit-review {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.btn-edit-review:hover {
+    background-color: #e0a800;
+}
+
+.btn-delete-review {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-delete-review:hover {
+    background-color: #c82333;
+}
+
+.btn-submit-review:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.existing-review {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.review-rating {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.review-rating .rating-star {
+    font-size: 20px;
+    cursor: default;
+}
+
+.review-comment-text {
+    color: #333;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.review-date {
+    color: #6c757d;
+    font-size: 12px;
+}
+
+/* Empty/Loading States */
+.empty-state,
+.loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.empty-state p,
+.loading-state p {
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .date-filters {
+        flex-direction: column;
+    }
+
+    .date-filters .form-group {
+        width: 100%;
+    }
+
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .order-total {
+        text-align: left;
+        width: 100%;
+    }
+
+    .order-item {
+        flex-direction: column;
+    }
+
+    .order-item-image {
+        width: 100%;
+        height: 200px;
+    }
+}
+

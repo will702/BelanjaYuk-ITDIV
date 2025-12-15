@@ -1,0 +1,136 @@
+@page
+@model BelanjaYuk.WebClient.Pages.Seller.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard Seller";
+}
+<link rel="stylesheet" href="~/css/belanjayuk-theme.css" />
+<link rel="stylesheet" href="~/css/seller.css" />
+
+<div class="container">
+    <a href="/" class="btn-back">← Kembali ke Beranda</a>
+    <div class="page-header">
+        <h1>Dashboard Seller</h1>
+    </div>
+    
+    <div class="dashboard-cards">
+        <!-- Required: Manajemen Barang -->
+        <div class="card" id="productManagementCard">
+            <div class="card-header">
+                <h2>📦 Manajemen Barang</h2>
+            </div>
+            <div class="card-body">
+                <div class="product-management">
+                    <!-- Search -->
+                    <div class="search-bar">
+                        <input type="text" id="productSearch" placeholder="Cari produk (minimal 2 karakter)..." class="form-control" />
+                    </div>
+
+                    <!-- Add Product Button -->
+                    <div class="actions-bar">
+                        <button id="addProductBtn" class="btn btn-primary">+ Tambah Produk</button>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div id="productsTableContainer">
+                        <table class="table" id="productsTable" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>Gambar</th>
+                                    <th>Nama Produk</th>
+                                    <th>Harga</th>
+                                    <th>Stok</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                            </tbody>
+                        </table>
+                        
+                        <!-- Empty State -->
+                        <div id="emptyState" class="empty-state">
+                            <p>Belum ada produk.</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="loading-state" style="display: none;">
+                            <p>Memuat...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional: Laporan Penjualan -->
+        <div class="card" id="salesReportCard">
+            <div class="card-header">
+                <h2>📊 Laporan Penjualan</h2>
+            </div>
+            <div class="card-body">
+                <div class="empty-state">
+                    <p>Fitur laporan penjualan akan tersedia segera.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Product Modal -->
+<div id="productModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modalTitle">Tambah Produk</h2>
+        <form id="productForm">
+            <input type="hidden" id="productId" />
+            
+            <div class="form-group">
+                <label for="productName">Nama Produk *</label>
+                <input type="text" id="productName" class="form-control" required minlength="3" maxlength="200" />
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">Kategori *</label>
+                <select id="productCategory" class="form-control" required>
+                    <option value="">Pilih Kategori</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productDescription">Deskripsi</label>
+                <textarea id="productDescription" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">Harga *</label>
+                <input type="number" id="productPrice" class="form-control" step="0.01" min="0" required />
+            </div>
+
+            <div class="form-group">
+                <label for="discountPercent">Diskon (%)</label>
+                <input type="number" id="discountPercent" class="form-control" step="0.01" min="0" max="100" />
+            </div>
+
+            <div class="form-group">
+                <label for="productStock">Stok *</label>
+                <input type="number" id="productStock" class="form-control" min="0" required />
+            </div>
+
+            <div class="form-group">
+                <label for="productImages">Gambar Produk (bisa pilih banyak)</label>
+                <input type="file" id="productImages" class="form-control" multiple accept="image/*" />
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.API_BASE_URL = '@ViewData["ApiBaseUrl"]' || 'http://localhost:5244/api/v1';
+    </script>
+    <script src="~/js/seller-dashboard.js"></script>
+}
+
